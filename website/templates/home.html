@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block content%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="col-md-6 offset-md-3">
+      {%if user.is_authenticated%}
+      <h1>Hello World</h1>
+      {%else%}
+      <h1>Login</h1>
+      <br />
+      <form action="{%url 'home'%}" method="POST">
+        {% csrf_token %}
+        <form>
+          <div class="mb-3">
+            <input
+              type="text"
+              class="form-control"
+              aria-describedby="emailHelp"
+              name="username"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+          <br />
+          <div class="mb-3">
+            <input
+              type="password"
+              class="form-control"
+              name="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-secondary">Login</button>
+        </form>
+      </form>
+    </div>
+  </body>
+</html>
+{% endif %} {% endblock %}
